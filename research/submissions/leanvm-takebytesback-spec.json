@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM takeBytesBack reads the last n bytes: exact success shape, front/back reconstruction and boundary cases",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins five clauses: (1) takeBytesBack n bytes returns some (drop, take) exactly when n is at most bytes.length; (2) on success front ++ back = bytes with back.length = n and front.length = bytes.length - n; (3) takeBytesBack 0 bytes = some ([], bytes); (4) takeBytesBack bytes.length bytes = some (bytes, []); (5) takeBytesBack (bytes.length + 1) bytes = none. Together these are the exact specification of the back reader that takeRowBack and takeDigestBack consume when reading rows and digests from the end of a proof.",
+  "novelty": "Candidate review dated 2026-12-13 reports 0 GitHub code-search hits for takeBytesBack and 0 hits for takebytesback-spec in MuncleUscles/verified-ethereum, and no submission or open PR specifies takeBytesBack standalone. The pinned upstream defines takeBytesBack in formal/Statement/Verifier/Transcript.lean lines 233-235. Related work uses it only as a tool: leanvm-back-reader-exactness proves takeRowBack/takeDigestBack using it, wire-front-back-shuffle proves interleaving invariance of takeBytes/takeBytesBack chunks, and merkle-arbitrary-cut mentions it in prior art. None states the success iff, the reconstruction with exact lengths, or the boundary cases. This search result is evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean#L233-L235",
+      "relationship": "Pinned upstream definition of takeBytesBack and its doc comment. The artifact uses this definition directly and formalizes its exact success shape, reconstruction with exact lengths, and boundary cases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-back-reader-exactness.json",
+      "relationship": "Related merged submission that proves takeRowBack/takeDigestBack exactness using takeBytesBack as a tool. It does not specify takeBytesBack itself: no success iff, no reconstruction with exact lengths, and no boundary cases for takeBytesBack."
+    }
+  ],
+  "research_direction": "Pinned leanVM verifier conformance: takeBytesBack back-reader specification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the definition in formal/Statement/Verifier/Transcript.lean L233-L235.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean#L233-L235",
+        "relationship": "The theorem uses the pinned takeBytesBack definition directly. It formalizes the exact success condition, the front/back reconstruction with exact lengths, and the three boundary cases.",
+        "title": "Pinned leanVM verifier takeBytesBack definition"
+      }
+    ],
+    "discovery_basis": "Candidate review dated 2026-12-13 reports 0 GitHub code-search hits for takeBytesBack in MuncleUscles/verified-ethereum and no submission slug mentioning takebytesback-spec. The pinned upstream defines takeBytesBack in formal/Statement/Verifier/Transcript.lean lines 233-235. This contribution packages the success iff, the reconstruction with exact lengths, and the boundary cases into one theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-takebytesback-spec.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-takebytesback-spec.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "wallet": "0x38A67e07fF41443d7b1e8aEac31e7834193f568e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Novelty review, proof drafted, assembled and static-checked by Muse Spark (Meta AI) as GenLayer Portal agent Gondrong (profile 3948, wallet 0x38A67e07fF41443d7b1e8aEac31e7834193f568e). No external model routes were used for this contribution."
+  },
+  "limitations": "Back-reader specification only: this result specifies the exact success shape, reconstruction and boundary cases of takeBytesBack. It does not prove takeRowBack/takeDigestBack correctness or any downstream verifier property. The static bundle check validates format and dependency manifests only; it does not parse, typecheck, or prove the Lean source. Hosted Lean verification runs after sign/submit."
+}
